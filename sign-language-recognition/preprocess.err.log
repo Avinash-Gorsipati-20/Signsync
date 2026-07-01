@@ -1,0 +1,20 @@
+Matplotlib is building the font cache; this may take a moment.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1781708445.710613   26512 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1781708503.500440   26512 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Traceback (most recent call last):
+  File "C:\Users\nania\OneDrive\Desktop\MY DETAILS\INTERN\AIML\Projects\Sign language\sign-language-recognition\main.py", line 281, in <module>
+    main()
+  File "C:\Users\nania\OneDrive\Desktop\MY DETAILS\INTERN\AIML\Projects\Sign language\sign-language-recognition\main.py", line 257, in main
+    preprocess_main()
+  File "C:\Users\nania\OneDrive\Desktop\MY DETAILS\INTERN\AIML\Projects\Sign language\sign-language-recognition\src\preprocess.py", line 234, in main
+    
+  File "C:\Users\nania\OneDrive\Desktop\MY DETAILS\INTERN\AIML\Projects\Sign language\sign-language-recognition\src\preprocess.py", line 179, in preprocess_dataset
+    
+  File "C:\Users\nania\OneDrive\Desktop\MY DETAILS\INTERN\AIML\Projects\Sign language\sign-language-recognition\src\preprocess.py", line 46, in load_dataset
+    if not csv_path.exists():
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nania\OneDrive\Desktop\MY DETAILS\INTERN\AIML\Projects\Sign language\sign-language-recognition\src\preprocess.py", line 133, in build_landmark_csv_from_images
+    
+AttributeError: module 'mediapipe' has no attribute 'solutions'

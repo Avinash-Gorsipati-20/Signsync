@@ -1,0 +1,39 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1781709086.857126   25252 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1781709088.932776   25252 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1781709092.230792   25648 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1781709092.250710   25648 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1781709092.357225   26312 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+E0000 00:00:1781709212.681062   20340 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-06-17T15:27:32.672803206+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1781709272.686382   20340 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-06-17T15:27:32.672803206+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1781709332.696381   20340 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-06-17T15:27:32.672803206+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1781709392.718093   20340 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-06-17T15:27:32.672803206+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1781709424.766193   20340 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-06-17T15:27:32.672803206+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+Traceback (most recent call last):
+  File "C:\Users\nania\OneDrive\Desktop\MY DETAILS\INTERN\AIML\Projects\Sign language\sign-language-recognition\main.py", line 281, in <module>
+    main()
+  File "C:\Users\nania\OneDrive\Desktop\MY DETAILS\INTERN\AIML\Projects\Sign language\sign-language-recognition\main.py", line 257, in main
+    preprocess_main()
+  File "C:\Users\nania\OneDrive\Desktop\MY DETAILS\INTERN\AIML\Projects\Sign language\sign-language-recognition\src\preprocess.py", line 225, in main
+    x_train, x_test, y_train, y_test, scaler, label_encoder, artifacts = preprocess_dataset()
+                                                                         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nania\OneDrive\Desktop\MY DETAILS\INTERN\AIML\Projects\Sign language\sign-language-recognition\src\preprocess.py", line 170, in preprocess_dataset
+    dataframe = load_dataset(csv_path)
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nania\OneDrive\Desktop\MY DETAILS\INTERN\AIML\Projects\Sign language\sign-language-recognition\src\preprocess.py", line 44, in load_dataset
+    build_landmark_csv_from_images(output_path=csv_path)
+  File "C:\Users\nania\OneDrive\Desktop\MY DETAILS\INTERN\AIML\Projects\Sign language\sign-language-recognition\src\preprocess.py", line 152, in build_landmark_csv_from_images
+    raise RuntimeError("No hand landmarks could be extracted from the provided images.")
+RuntimeError: No hand landmarks could be extracted from the provided images.

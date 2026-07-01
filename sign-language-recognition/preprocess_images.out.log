@@ -1,0 +1,23 @@
+Prepared 250/4681 images
+Prepared 500/4681 images
+Prepared 750/4681 images
+Prepared 1000/4681 images
+Prepared 1250/4681 images
+Prepared 1500/4681 images
+Prepared 1750/4681 images
+Prepared 2000/4681 images
+Prepared 2250/4681 images
+Prepared 2500/4681 images
+Prepared 2750/4681 images
+Prepared 3000/4681 images
+Prepared 3250/4681 images
+Prepared 3500/4681 images
+Prepared 3750/4681 images
+Prepared 4000/4681 images
+Prepared 4250/4681 images
+Prepared 4500/4681 images
+Prepared 4681/4681 images
+Preprocessing complete.
+Train shape: (3744, 128, 128, 1)
+Test shape: (937, 128, 128, 1)
+Classes: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']

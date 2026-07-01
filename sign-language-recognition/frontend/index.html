@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#071019" />
+  <title>Live Sign Language Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise-layer" aria-hidden="true"></div>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+  <div class="orb orb-c" aria-hidden="true"></div>
+
+  <main class="shell">
+    <section class="hero card">
+      <div class="hero-copy">
+        <p class="eyebrow">WebRTC Live Recognition</p>
+        <h1>Stream your camera, detect each hand gesture, and build words in real time.</h1>
+        <p class="lede">
+          The browser captures your webcam stream, sends frames to the local Python inference API, and
+          turns stable predictions into characters, words, and live transcripts.
+        </p>
+
+        <div class="hero-actions">
+          <button class="button button-primary" id="startCameraBtn" type="button">Start camera</button>
+          <button class="button button-secondary" id="stopCameraBtn" type="button">Stop camera</button>
+          <button class="button button-ghost" id="commitSpaceBtn" type="button">Commit space</button>
+        </div>
+
+        <div class="hero-badges">
+          <span class="badge" id="apiChip" data-state="loading">Model: checking</span>
+          <span class="badge" id="cameraChip" data-state="idle">Camera: idle</span>
+          <span class="badge" id="latencyChip" data-state="idle">Latency: --</span>
+        </div>
+      </div>
+
+      <div class="hero-side card-inset">
+        <div class="host-box">
+          <span class="host-label">Local host</span>
+          <code id="hostLink">http://127.0.0.1:8000/</code>
+          <small id="statusMessage">Waiting for model status...</small>
+        </div>
+
+        <div class="mini-grid">
+          <article class="mini-stat">
+            <span>Live letter</span>
+            <strong id="liveLetter">-</strong>
+          </article>
+          <article class="mini-stat">
+            <span>Confidence</span>
+            <strong id="liveConfidence">0%</strong>
+          </article>
+          <article class="mini-stat">
+            <span>Word</span>
+            <strong id="wordCount">0</strong>
+          </article>
+          <article class="mini-stat">
+            <span>Processing</span>
+            <strong id="latencyValue">-- ms</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio-grid">
+      <article class="video-card card">
+        <div class="video-shell">
+          <video id="cameraFeed" autoplay muted playsinline></video>
+          <canvas id="captureCanvas" hidden></canvas>
+
+          <div class="video-overlay">
+            <div class="overlay-top">
+              <span class="pill" id="overlayCamera">Camera idle</span>
+              <span class="pill pill-accent" id="overlayModel">Model waiting</span>
+            </div>
+
+            <div class="overlay-bottom">
+              <div class="readout">
+                <span>Detected</span>
+                <strong id="liveOverlayLetter">-</strong>
+              </div>
+              <div class="readout">
+                <span>Confidence</span>
+                <strong id="liveOverlayConfidence">0%</strong>
+              </div>
+              <div class="readout">
+                <span>Round trip</span>
+                <strong id="roundTripValue">-- ms</strong>
+              </div>
+            </div>
+
+            <div class="scanline" aria-hidden="true"></div>
+            <div class="focus-frame" aria-hidden="true"></div>
+          </div>
+        </div>
+      </article>
+
+      <aside class="control-stack">
+        <article class="card panel control-card">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Controls</p>
+              <h2>Recognition session</h2>
+            </div>
+          </div>
+
+          <div class="button-grid">
+            <button class="button button-primary" id="copySentenceBtn" type="button">Copy sentence</button>
+            <button class="button button-secondary" id="speakSentenceBtn" type="button">Speak sentence</button>
+            <button class="button button-ghost" id="clearBtn" type="button">Clear</button>
+            <button class="button button-ghost" id="deleteBtn" type="button">Delete last</button>
+          </div>
+
+          <div class="shortcut-box">
+            <div><span>Space</span><strong>Commit word</strong></div>
+            <div><span>C</span><strong>Clear transcript</strong></div>
+            <div><span>Backspace</span><strong>Delete last</strong></div>
+            <div><span>S</span><strong>Speak sentence</strong></div>
+          </div>
+        </article>
+
+        <article class="card panel status-card">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Status</p>
+              <h2>Model readiness</h2>
+            </div>
+          </div>
+
+          <div class="status-pill-list" id="statusDetails"></div>
+          <div class="meter" aria-label="stability meter">
+            <span id="stabilityMeter"></span>
+          </div>
+          <small id="stabilityText">Stability gate: 5 matching frames</small>
+        </article>
+      </aside>
+    </section>
+
+    <section class="transcript-grid">
+      <article class="card panel transcript-card">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Live transcript</p>
+            <h2>Word builder</h2>
+          </div>
+        </div>
+
+        <div class="word-stage">
+          <span>Current word</span>
+          <strong id="currentWord">-</strong>
+        </div>
+
+        <div class="sentence-stage">
+          <span>Sentence</span>
+          <p id="currentSentence">No recognized text yet.</p>
+        </div>
+
+        <div class="token-strip" id="tokenStrip"></div>
+      </article>
+
+      <article class="card panel candidates-card">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Top candidates</p>
+            <h2>Model suggestions</h2>
+          </div>
+        </div>
+
+        <div class="candidate-list" id="candidateList">
+          <div class="placeholder">Run the camera to see live predictions.</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="card footer-card">
+      <div>
+        <p class="eyebrow">Setup</p>
+        <h2>Keep the server running, allow camera access, and sign in front of the lens.</h2>
+      </div>
+      <div class="footer-copy">
+        <code>python main.py web</code>
+        <code>python main.py preprocess</code>
+        <code>python main.py train</code>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
